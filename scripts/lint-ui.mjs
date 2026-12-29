@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 // @ts-nocheck
 /**
  * LibreGet Targeted UI Linter (powered by lintapple + Playwright)
