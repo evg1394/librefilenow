@@ -21,6 +21,7 @@ describe("UI Lint Policies & Target Runner", () => {
   });
 
   it("resolves single Svelte routes, --shell, and --all-themes", async () => {
+    try {
     const { resolveTargets, ALL_APP_THEMES, SHELL_ROUTES, buildTauriMockInitScript } = await import(
       "../../scripts/lint-ui.mjs"
     );
@@ -42,9 +43,14 @@ describe("UI Lint Policies & Target Runner", () => {
 
     const mockScript = buildTauriMockInitScript("dark");
     expect(mockScript).toContain("plugin:courses|courses_list_platforms");
+    } catch (error) {
+      console.error("UI lint route/theme diagnostic:", error?.stack ?? error);
+      throw error;
+    }
   });
 
   it("enforces baseline diffing on app routes and per-theme max normalization", async () => {
+    try {
     const { tallyFindings, compareTargetBaseline } = await import("../../scripts/lint-ui.mjs");
 
     const sampleFindings = [
@@ -88,6 +94,10 @@ describe("UI Lint Policies & Target Runner", () => {
     });
     expect(appRegress.passed).toBe(false);
     expect(appRegress.worse).toEqual([{ rule: "control-size", was: 1, now: 2 }]);
+    } catch (error) {
+      console.error("UI lint baseline diagnostic:", error?.stack ?? error);
+      throw error;
+    }
   });
 
   it("registers lint:ui and lint:ui:update in package.json and ships scripts/ui-lint-baseline.json", () => {
