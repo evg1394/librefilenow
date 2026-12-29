@@ -55,6 +55,15 @@ jobs:
       - name: Check Svelte and TypeScript
         run: pnpm check
 
+      - name: Diagnose Node helper module loading
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          node --check scripts/mock-fixtures.mjs
+          node --check scripts/lint-ui.mjs
+          node --check scripts/dev-demo.mjs
+          node --input-type=module -e 'for (const path of ["./scripts/lint-ui.mjs", "./scripts/dev-demo.mjs"]) { try { await import(path); console.log("Imported " + path); } catch (error) { console.error(error?.stack ?? error); process.exitCode = 1; } }'
+
       - name: Run tests
         run: pnpm test
 
