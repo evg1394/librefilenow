@@ -14,9 +14,14 @@ describe("sample data of `dev:demo`", () => {
   });
 
   it("says that the data is not real, in the browser's language", async () => {
+    try {
     const { demoHead } = await import("../../scripts/dev-demo.mjs");
     expect(demoHead("en-GB,en")).toContain("Sample data");
     expect(demoHead("es-ES,es;q=0.9")).toContain("Datos de ejemplo");
     expect(demoHead()).toContain("__LIBREGET_MOCK__");
+    } catch (error) {
+      console.error("Demo guard language diagnostic:", error?.stack ?? error);
+      throw error;
+    }
   });
 });
