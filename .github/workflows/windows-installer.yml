@@ -78,6 +78,7 @@ jobs:
             ["resolveTargets --shell", () => resolveTargets(["--shell"])],
             ["resolveTargets --all-themes", () => resolveTargets(["/settings", "--all-themes"])],
             ["buildTauriMockInitScript", () => buildTauriMockInitScript("dark")],
+            ["compile Tauri mock init script", () => new Function(buildTauriMockInitScript("dark"))],
             ["tallyFindings", () => tallyFindings([{ rule: "control-size", theme: "dark" }])],
             ["compareTargetBaseline", () => compareTargetBaseline("app", {}, {})],
             ["demoHead en", () => demoHead("en-GB,en")],
