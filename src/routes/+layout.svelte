@@ -70,7 +70,6 @@
     page.url.pathname.startsWith("/settings"),
   );
 
-  let DebugPanel = $state<any>(null);
   let OnboardingWizard = $state<any>(null);
   let ChangelogDialog = $state<any>(null);
   let ConfirmCloseDialog = $state<any>(null);
@@ -143,12 +142,6 @@
           .catch(() => setTimeout(retry, 1000 * attempts));
       };
       setTimeout(retry, 500);
-    }
-
-    if (import.meta.env.DEV) {
-      import("$components/debug/DebugPanel.svelte").then((m) => {
-        DebugPanel = m.default;
-      });
     }
 
     import("$components/onboarding/OnboardingWizard.svelte").then((m) => {
@@ -471,10 +464,6 @@
 
 {#if showOnboarding && OnboardingWizard}
   <OnboardingWizard />
-{/if}
-
-{#if DebugPanel}
-  <DebugPanel />
 {/if}
 
 {#if ChangelogDialog}
