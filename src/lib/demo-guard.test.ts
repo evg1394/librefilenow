@@ -20,7 +20,7 @@ describe("sample data of `dev:demo`", () => {
     expect(demoHead("es-ES,es;q=0.9")).toContain("Datos de ejemplo");
     expect(demoHead()).toContain("__LIBREGET_MOCK__");
     } catch (error) {
-      console.error("Demo guard language diagnostic:", error?.stack ?? error);
+      console.error("Demo guard language diagnostic:", error instanceof Error ? error.stack : error);
       throw error;
     }
   });
