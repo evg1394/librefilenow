@@ -110,6 +110,14 @@ jobs:
         shell: pwsh
         run: pnpm exec vitest run src/lib/ui-lint.test.ts src/lib/demo-guard.test.ts --reporter=verbose --pool=forks --maxWorkers=1 --no-file-parallelism
 
+      - name: Update locked Tauri crate versions
+        shell: pwsh
+        run: |
+          cargo update --manifest-path src-tauri/Cargo.toml -p tauri
+          cargo update --manifest-path src-tauri/Cargo.toml -p tauri-plugin-dialog
+          cargo tree --manifest-path src-tauri/Cargo.toml -i tauri
+          cargo tree --manifest-path src-tauri/Cargo.toml -i tauri-plugin-dialog
+
       - name: Build NSIS installer
         run: pnpm tauri build --bundles nsis
 
