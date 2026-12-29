@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 // @ts-nocheck
 /**
  * The interface with sample data in a normal browser: no Rust and no downloads.
