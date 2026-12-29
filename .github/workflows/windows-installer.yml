@@ -64,6 +64,42 @@ jobs:
           node --check scripts/dev-demo.mjs
           node --input-type=module -e 'for (const path of ["./scripts/lint-ui.mjs", "./scripts/dev-demo.mjs"]) { try { await import(path); console.log("Imported " + path); } catch (error) { console.error(error?.stack ?? error); process.exitCode = 1; } }'
 
+      - name: Diagnose UI helper calls outside Vitest
+        if: always()
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          @'
+          import { resolveTargets, ALL_APP_THEMES, SHELL_ROUTES, buildTauriMockInitScript, tallyFindings, compareTargetBaseline } from "./scripts/lint-ui.mjs";
+          import { demoHead } from "./scripts/dev-demo.mjs";
+
+          const checks = [
+            ["resolveTargets /settings", () => resolveTargets(["/settings"])],
+            ["resolveTargets --shell", () => resolveTargets(["--shell"])],
+            ["resolveTargets --all-themes", () => resolveTargets(["/settings", "--all-themes"])],
+            ["buildTauriMockInitScript", () => buildTauriMockInitScript("dark")],
+            ["tallyFindings", () => tallyFindings([{ rule: "control-size", theme: "dark" }])],
+            ["compareTargetBaseline", () => compareTargetBaseline("app", {}, {})],
+            ["demoHead en", () => demoHead("en-GB,en")],
+            ["demoHead es", () => demoHead("es-ES,es;q=0.9")],
+            ["demoHead default", () => demoHead()]
+          ];
+
+          let failed = false;
+          for (const [name, run] of checks) {
+            try {
+              const result = run();
+              console.log("PASS " + name + (typeof result === "string" ? " (length " + result.length + ")" : ""));
+            } catch (error) {
+              failed = true;
+              console.error("FAIL " + name);
+              console.error(error?.stack ?? error);
+            }
+          }
+          if (failed) process.exitCode = 1;
+          '@ | Set-Content -Encoding utf8 diagnose-ui-helpers.mjs
+          node diagnose-ui-helpers.mjs
+
       - name: Run tests
         run: pnpm test
 
