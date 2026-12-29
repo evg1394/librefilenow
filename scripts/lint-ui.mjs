@@ -19,7 +19,6 @@ import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { chromium } from "playwright";
 import { checkPage, validatePolicy } from "lintapple";
 import {
   sampleFormats,
@@ -563,6 +562,7 @@ async function ensureViteServer(port = 1420) {
 }
 
 async function launchChromiumBrowser() {
+  const { chromium } = await import("playwright");
   for (const opts of [{}, { channel: "chrome" }, { channel: "msedge" }]) {
     try {
       return await chromium.launch(opts);
