@@ -44,7 +44,7 @@ describe("UI Lint Policies & Target Runner", () => {
     const mockScript = buildTauriMockInitScript("dark");
     expect(mockScript).toContain("plugin:courses|courses_list_platforms");
     } catch (error) {
-      console.error("UI lint route/theme diagnostic:", error?.stack ?? error);
+      console.error("UI lint route/theme diagnostic:", error instanceof Error ? error.stack : error);
       throw error;
     }
   });
@@ -95,7 +95,7 @@ describe("UI Lint Policies & Target Runner", () => {
     expect(appRegress.passed).toBe(false);
     expect(appRegress.worse).toEqual([{ rule: "control-size", was: 1, now: 2 }]);
     } catch (error) {
-      console.error("UI lint baseline diagnostic:", error?.stack ?? error);
+      console.error("UI lint baseline diagnostic:", error instanceof Error ? error.stack : error);
       throw error;
     }
   });
