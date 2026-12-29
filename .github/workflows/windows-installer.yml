@@ -67,6 +67,12 @@ jobs:
       - name: Run tests
         run: pnpm test
 
+      - name: Diagnose failing tests with full stack traces
+        if: failure()
+        continue-on-error: true
+        shell: pwsh
+        run: pnpm exec vitest run src/lib/ui-lint.test.ts src/lib/demo-guard.test.ts --reporter=verbose --pool=forks --maxWorkers=1 --no-file-parallelism
+
       - name: Build NSIS installer
         run: pnpm tauri build --bundles nsis
 
