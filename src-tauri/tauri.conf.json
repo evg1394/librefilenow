@@ -85,6 +85,8 @@
     },
     "windows": {
       "nsis": {
+        "displayLanguageSelector": true,
+        "languages": ["English", "Russian"],
         "installerHooks": "./nsis/installer-hooks.nsh"
       }
     },
